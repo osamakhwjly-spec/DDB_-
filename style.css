@@ -1,0 +1,312 @@
+/* ===== إعدادات عامة ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f4f7fb;
+    color: #1e2a3a;
+    line-height: 1.7;
+    padding: 20px;
+}
+
+header {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: white;
+    padding: 30px 20px;
+    border-radius: 15px;
+    text-align: center;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+.lecture-tabs {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    background: rgba(255,255,255,0.15);
+    border: 2px solid rgba(255,255,255,0.3);
+    color: white;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: bold;
+}
+
+.tab-btn:hover {
+    background: rgba(255,255,255,0.25);
+    transform: scale(1.03);
+}
+
+.tab-btn.active {
+    background: white;
+    color: #1e3c72;
+    border-color: white;
+}
+
+/* ===== المحتوى الرئيسي ===== */
+.lecture-content {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.lecture-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.lecture-content h2 {
+    font-size: 2rem;
+    color: #1e3c72;
+    border-right: 6px solid #2a5298;
+    padding-right: 15px;
+    margin-bottom: 25px;
+}
+
+.section-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+    transition: box-shadow 0.2s;
+}
+
+.section-card:hover {
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.section-card h3 {
+    font-size: 1.6rem;
+    color: #2a5298;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 10px;
+}
+
+.section-card h4 {
+    font-size: 1.2rem;
+    color: #1e3c72;
+    margin: 12px 0 6px;
+}
+
+.section-card ul, .section-card p {
+    margin: 10px 0;
+}
+
+.section-card ul li {
+    list-style-position: inside;
+    margin-bottom: 6px;
+}
+
+/* ===== شبكة المزايا ===== */
+.advantage-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.adv-item {
+    background: #f0f4fa;
+    border-radius: 12px;
+    padding: 18px;
+    border-right: 4px solid #2a5298;
+}
+
+.adv-item ul {
+    padding-right: 20px;
+}
+
+/* ===== مصطلحات (بطاقات) ===== */
+.vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.vocab-card {
+    background: #eef3f9;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s, background 0.3s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.vocab-card:hover {
+    transform: scale(1.03);
+    background: #dce6f2;
+}
+
+.vocab-card .en {
+    font-weight: bold;
+    color: #1e3c72;
+    font-size: 1.1rem;
+}
+
+.vocab-card .ar {
+    color: #2d5a8a;
+    margin-top: 5px;
+    font-size: 1rem;
+}
+
+/* ===== مقارنات ===== */
+.comparison-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.comp-item {
+    background: #f7fafd;
+    border-radius: 12px;
+    padding: 18px;
+    border: 1px solid #dce4ed;
+}
+
+.comp-item .highlight {
+    font-weight: bold;
+    color: #b22234;
+}
+
+/* ===== اختبار ===== */
+.quiz {
+    background: #eef5fb;
+}
+
+.quiz-question {
+    background: white;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 15px;
+    border-right: 4px solid #2a5298;
+}
+
+.quiz-question p {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.quiz-question label {
+    display: block;
+    margin: 4px 0;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: background 0.2s;
+    cursor: pointer;
+}
+
+.quiz-question label:hover {
+    background: #e6edf6;
+}
+
+.quiz-question input[type="radio"] {
+    margin-left: 10px;
+    transform: scale(1.1);
+}
+
+.check-btn {
+    background: #1e3c72;
+    color: white;
+    border: none;
+    padding: 14px 40px;
+    font-size: 1.2rem;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.check-btn:hover {
+    background: #2a5298;
+    transform: scale(1.02);
+}
+
+.result {
+    margin-top: 20px;
+    padding: 15px;
+    background: #d4edda;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #155724;
+    display: none;
+}
+
+.result.show {
+    display: block;
+}
+
+.result .score {
+    font-size: 1.5rem;
+}
+
+/* ===== تذييل ===== */
+footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 20px;
+    color: #5a6a7a;
+    font-size: 0.95rem;
+}
+
+/* ===== استجابة للشاشات الصغيرة ===== */
+@media (max-width: 768px) {
+    .advantage-grid, .comparison-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .vocab-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+
+    .tab-btn {
+        padding: 10px 20px;
+        font-size: 1rem;
+    }
+
+    header h1 {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    .section-card {
+        padding: 15px;
+    }
+}

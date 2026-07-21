@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تدريب قواعد البيانات الموزعة</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>📘 تدريب قواعد البيانات الموزعة</h1>
+        <p>اختر المحاضرة التي تريد التدرب عليها</p>
+        <div class="lecture-tabs">
+            <button class="tab-btn active" data-lecture="lecture1">المحاضرة الأولى</button>
+            <button class="tab-btn" data-lecture="lecture2">المحاضرة الثانية</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- ========== المحاضرة الأولى ========== -->
+        <section id="lecture1" class="lecture-content active">
+            <h2>المحاضرة الأولى: مقدمة ومزايا وتحديات</h2>
+
+            <!-- 1. التعريف -->
+            <div class="section-card">
+                <h3>📌 تعريف نظام قاعدة البيانات الموزعة</h3>
+                <ul>
+                    <li><strong>قاعدة البيانات الموزعة (DDB):</strong> مجموعة من قواعد البيانات المترابطة منطقياً والموزعة على شبكة حاسوب.</li>
+                    <li><strong>نظام إدارة قواعد البيانات الموزعة (DDBMS):</strong> البرنامج الذي يدير DDB ويوفر آلية وصول تجعل التوزيع شفافاً للمستخدم.</li>
+                    <li><strong>الخصائص الأساسية:</strong> البيانات مترابطة منطقياً، ومقيمة على نظام موزع (جغرافياً أو محلياً).</li>
+                </ul>
+            </div>
+
+            <!-- 2. المزايا -->
+            <div class="section-card">
+                <h3>✅ مزايا الأنظمة الموزعة</h3>
+                <div class="advantage-grid">
+                    <div class="adv-item">
+                        <h4>1. الشفافية (Transparency)</h4>
+                        <p>إخفاء التفاصيل التنفيذية عن المستخدم، وتشمل:</p>
+                        <ul>
+                            <li><strong>شفافية الشبكة:</strong> إخفاء وجود الشبكة.</li>
+                            <li><strong>شفافية المكان:</strong> الأوامر مستقلة عن موقع البيانات.</li>
+                            <li><strong>شفافية التسمية:</strong> لكل كائن اسم فريد دون تحديد موقع.</li>
+                            <li><strong>شفافية التكرار:</strong> التعامل مع نسخ متعددة وكأنها نسخة واحدة.</li>
+                            <li><strong>شفافية التجزئة:</strong> تقسيم الجداول إلى أجزاء (Fragments) مع إخفاء ذلك.</li>
+                        </ul>
+                    </div>
+                    <div class="adv-item">
+                        <h4>2. الموثوقية (Reliability)</h4>
+                        <p>من خلال المعاملات الموزعة التي تضمن تناسق البيانات حتى في حالات الأعطال، وتوفر:</p>
+                        <ul>
+                            <li>شفافية التزامن (Concurrency Transparency).</li>
+                            <li>شفافية الأعطال (Failure Transparency).</li>
+                        </ul>
+                    </div>
+                    <div class="adv-item">
+                        <h4>3. تحسين الأداء (Performance)</h4>
+                        <p>بتخزين البيانات قرب مكان الاستخدام (Data Locality) مما يقلل زمن الوصول ويخفف الحمل على الخوادم.</p>
+                    </div>
+                    <div class="adv-item">
+                        <h4>4. قابلية التوسع (Scalability)</h4>
+                        <p>إضافة خوادم جديدة بسهولة (Scale‑Out) لاستيعاب أحجام أكبر وأعباء أثقل.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. التحديات -->
+            <div class="section-card">
+                <h3>⚙️ تحديات التصميم والمعالجة</h3>
+                <ul>
+                    <li><strong>التصميم الموزع:</strong> التجزئة (Fragmentation) وتوزيع القطع (Distribution) مع تحديد استراتيجية التكرار.</li>
+                    <li><strong>معالجة الاستعلامات:</strong> مشكلة NP‑hard تتطلب تحسيناً مع مراعاة تكلفة الاتصال.</li>
+                    <li><strong>التحكم في التزامن:</strong> ضمان تناسق النسخ المكررة عبر بروتوكولات (Eager / Lazy).</li>
+                    <li><strong>الموثوقية:</strong> بروتوكولات للكشف عن الأعطال واستعادة البيانات.</li>
+                    <li><strong>التكامل (MDBS):</strong> دمج قواعد مستقلة عبر Mediator/Wrapper.</li>
+                    <li><strong>التكرار:</strong> إدارة النسخ إما فوري (Eager) أو غير فوري (Lazy).</li>
+                </ul>
+            </div>
+
+            <!-- 4. مصطلحات ومفردات -->
+            <div class="section-card">
+                <h3>📖 المصطلحات المهمة (عربي / إنجليزي)</h3>
+                <div class="vocab-grid" id="vocab1">
+                    <!-- سيتم تعبئتها بواسطة JS -->
+                </div>
+            </div>
+
+            <!-- 5. مقارنات -->
+            <div class="section-card">
+                <h3>🔁 مقارنات أساسية</h3>
+                <div class="comparison-grid">
+                    <div class="comp-item">
+                        <h4>التوزيع الجغرافي vs المتوازي</h4>
+                        <p><span class="highlight">جغرافي:</span> WAN (زمن انتقال عالٍ، أخطاء أعلى) <br>
+                        <span class="highlight">متوازي:</span> LAN (زمن انتقال منخفض، أخطاء أقل)</p>
+                    </div>
+                    <div class="comp-item">
+                        <h4>تحديث Eager vs Lazy</h4>
+                        <p><span class="highlight">Eager (فوري):</span> تناسق قوي، أداء أقل <br>
+                        <span class="highlight">Lazy (كسول):</span> تناسق ضعيف، أداء أعلى</p>
+                    </div>
+                    <div class="comp-item">
+                        <h4>Pull vs Push</h4>
+                        <p><span class="highlight">Pull (سحب):</span> المستخدم يطلب البيانات <br>
+                        <span class="highlight">Push (دفع):</span> النظام يرسل البيانات دون طلب</p>
+                    </div>
+                    <div class="comp-item">
+                        <h4>Unicast / Multicast / Broadcast</h4>
+                        <p><span class="highlight">Unicast:</span> واحد لواحد <br>
+                        <span class="highlight">Multicast:</span> واحد لمجموعة <br>
+                        <span class="highlight">Broadcast:</span> واحد للكل</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. اختبار المحاضرة الأولى -->
+            <div class="section-card quiz">
+                <h3>🧪 اختبار المحاضرة الأولى</h3>
+                <div id="quiz1-container"></div>
+                <button class="check-btn" data-quiz="quiz1">تحقق من الإجابات</button>
+                <div id="quiz1-result" class="result"></div>
+            </div>
+        </section>
+
+        <!-- ========== المحاضرة الثانية ========== -->
+        <section id="lecture2" class="lecture-content">
+            <h2>المحاضرة الثانية: معماريات الأنظمة الموزعة</h2>
+
+            <!-- 1. الأبعاد الثلاثة -->
+            <div class="section-card">
+                <h3>🧩 أبعاد المعمارية (Architectural Dimensions)</h3>
+                <ul>
+                    <li><strong>الاستقلالية (Autonomy):</strong> توزيع السيطرة ودرجة استقلال كل نظام.</li>
+                    <li><strong>التوزيع (Distribution):</strong> موضع البيانات فيزيائياً عبر المواقع.</li>
+                    <li><strong>التغاير (Heterogeneity):</strong> اختلاف المكونات من نماذج بيانات ولغات استعلام وبروتوكولات.</li>
+                </ul>
+            </div>
+
+            <!-- 2. الاستقلالية -->
+            <div class="section-card">
+                <h3>🔒 أنواع الاستقلالية (Autonomy)</h3>
+                <ul>
+                    <li><strong>تكامل محكم (Tight Integration):</strong> رؤية منطقية واحدة، مدير بيانات مركزي، أنظمة غير مستقلة.</li>
+                    <li><strong>شبه مستقل (Federated):</strong> أنظمة مستقلة تشارك في اتحاد وتتحكم بالبيانات المشتركة.</li>
+                    <li><strong>عزلة تامة (Total Isolation):</strong> أنظمة منعزلة لا تتواصل مع بعضها.</li>
+                </ul>
+            </div>
+
+            <!-- 3. التوزيع -->
+            <div class="section-card">
+                <h3>🌐 أنواع التوزيع (Distribution)</h3>
+                <ul>
+                    <li><strong>غير موزع:</strong> نظام مركزي واحد.</li>
+                    <li><strong>عميل/خادم (Client/Server):</strong> خوادم تدير البيانات، عملاء تدير الواجهة.</li>
+                    <li><strong>ند لند (Peer‑to‑Peer):</strong> كل جهاز له وظائف DBMS كاملة، وتعاون كامل.</li>
+                </ul>
+            </div>
+
+            <!-- 4. التغاير -->
+            <div class="section-card">
+                <h3>⚡ التغاير (Heterogeneity)</h3>
+                <p>الاختلافات بين المكونات تشمل:</p>
+                <ul>
+                    <li>نماذج البيانات (علائقية، كائنية، ...).</li>
+                    <li>لغات الاستعلام (SQL، اختلافات البائعين).</li>
+                    <li>بروتوكولات إدارة المعاملات.</li>
+                </ul>
+            </div>
+
+            <!-- 5. العميل/خادم -->
+            <div class="section-card">
+                <h3>🖥️ معمارية العميل/خادم (Client/Server)</h3>
+                <ul>
+                    <li><strong>الخادم:</strong> معالجة الاستعلامات، تحسين، إدارة المعاملات، التخزين.</li>
+                    <li><strong>العميل:</strong> إدارة التطبيق، الواجهة، تخزين مؤقت (caching).</li>
+                    <li><strong>متغيرات:</strong> عميل متعدد / خادم واحد، عميل متعدد / خوادم متعددة (عميل ثقيل أو خفيف).</li>
+                </ul>
+            </div>
+
+            <!-- 6. ند لند -->
+            <div class="section-card">
+                <h3>🤝 معمارية ند لند (Peer‑to‑Peer)</h3>
+                <ul>
+                    <li>كل موقع (ند) له وظائف DBMS كاملة.</li>
+                    <li>مكونات النظام:
+                        <ul>
+                            <li><strong>معالج المستخدم (User Processor):</strong> واجهة، مراقب بيانات، محسن استعلامات عالمي، منفذ معاملات موزع.</li>
+                            <li><strong>معالج البيانات (Data Processor):</strong> محسن محلي، مدير استرداد، دعم تشغيل.</li>
+                        </ul>
+                    </li>
+                    <li>التصميم من أعلى لأسفل (Top‑Down) بمخطط عالمي (GCS) ومخططات محلية (LCS).</li>
+                </ul>
+            </div>
+
+            <!-- 7. أنظمة MDBS -->
+            <div class="section-card">
+                <h3>🔗 أنظمة قواعد البيانات المتعددة (MDBS)</h3>
+                <ul>
+                    <li>تدمج قواعد مستقلة مسبقة الوجود عبر طبقة برمجية.</li>
+                    <li><strong>الوسيط (Mediator):</strong> يوفر رؤية موحدة.</li>
+                    <li><strong>المغلف (Wrapper):</strong> يترجم بين الرؤية الموحدة والنظام المحلي.</li>
+                    <li>الفرق عن DDBMS: المخطط العالمي يمثل فقط البيانات <em>المشتركة</em> وليس كل البيانات.</li>
+                </ul>
+            </div>
+
+            <!-- 8. الحوسبة السحابية -->
+            <div class="section-card">
+                <h3>☁️ الحوسبة السحابية (Cloud Computing)</h3>
+                <ul>
+                    <li><strong>نماذج الخدمة:</strong> IaaS, PaaS, SaaS, DaaS.</li>
+                    <li><strong>المزايا:</strong> تقليل التكلفة، سهولة الاستخدام، جودة الخدمة، الابتكار، المرونة (Elasticity).</li>
+                    <li><strong>العيوب:</strong> الاعتماد على المزود، فقدان السيطرة، مخاطر أمنية، تكاليف خفية.</li>
+                </ul>
+            </div>
+
+            <!-- 9. مصطلحات -->
+            <div class="section-card">
+                <h3>📖 المصطلحات المهمة (عربي / إنجليزي)</h3>
+                <div class="vocab-grid" id="vocab2"></div>
+            </div>
+
+            <!-- 10. مقارنات إضافية -->
+            <div class="section-card">
+                <h3>🔁 مقارنات المحاضرة الثانية</h3>
+                <div class="comparison-grid">
+                    <div class="comp-item">
+                        <h4>DDBMS vs MDBS</h4>
+                        <p><span class="highlight">DDBMS:</span> المخطط العالمي يمثل اتحاد كل قواعد البيانات المحلية.<br>
+                        <span class="highlight">MDBS:</span> المخطط العالمي يمثل مجموعة فرعية مما تشارك به الأنظمة.</p>
+                    </div>
+                    <div class="comp-item">
+                        <h4>عميل ثقيل vs خفيف</h4>
+                        <p><span class="highlight">ثقيل:</span> العميل يدير اتصالاته بكل الخوادم (مرونة أقل للخادم).<br>
+                        <span class="highlight">خفيف:</span> العميل يتصل بخادم رئيسي يتولى التواصل (شفافية أعلى).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 11. اختبار المحاضرة الثانية -->
+            <div class="section-card quiz">
+                <h3>🧪 اختبار المحاضرة الثانية</h3>
+                <div id="quiz2-container"></div>
+                <button class="check-btn" data-quiz="quiz2">تحقق من الإجابات</button>
+                <div id="quiz2-result" class="result"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 - تطبيق تدريبي لقواعد البيانات الموزعة</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
